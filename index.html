@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Тест – Работа с опасни химични агенти</title>
+<style>
+  :root {
+    --graphite: #164E54; --orange: #C98A1E; --orange-soft: #F7EAD2;
+    --bg: #F2F3F5; --text: #1F2328; --muted: #6B7280; --green: #2E7D32; --red: #C8102E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.45; }
+  header { background: var(--graphite); color: #fff; padding: 18px 20px 16px; }
+  header h1 { margin: 0; font-size: 21px; line-height: 1.25; }
+  header p { margin: 4px 0 0; color: #E3B25B; font-size: 15px; }
+  main { max-width: 680px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .hidden { display: none !important; }
+  label.field { display: block; margin: 14px 0 4px; font-weight: 700; color: var(--graphite); }
+  input[type=text] { width: 100%; padding: 12px; font-size: 17px; border: 1px solid #C9CED6; border-radius: 8px; font-family: inherit; }
+  input[type=text]:focus { outline: 2px solid var(--orange); border-color: var(--orange); }
+  .info { background: var(--orange-soft); border-radius: 8px; padding: 12px 14px; margin-top: 16px; font-size: 15px; }
+  button.main { display: block; width: 100%; margin-top: 20px; padding: 14px; font-size: 18px; font-weight: 700; border: 0; border-radius: 10px; background: var(--orange); color: #fff; cursor: pointer; font-family: inherit; }
+  button.main:disabled { background: #C9CED6; cursor: not-allowed; }
+  .progress { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .bar { height: 8px; background: #DDE1E6; border-radius: 4px; overflow: hidden; margin-bottom: 16px; }
+  .bar > div { height: 100%; background: var(--orange); width: 0; transition: width .3s; }
+  .qnum { color: var(--orange); font-weight: 700; font-size: 15px; }
+  .qtext { font-size: 19px; font-weight: 700; color: var(--graphite); margin: 6px 0 16px; }
+  .opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; padding: 13px 14px; margin-bottom: 10px; border: 2px solid #DDE1E6; border-radius: 10px; background: #fff; font-size: 17px; font-family: inherit; color: var(--text); cursor: pointer; }
+  .opt:hover { border-color: #E3B25B; }
+  .opt.sel { border-color: var(--orange); background: var(--orange-soft); }
+  .opt .l { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--graphite); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .opt.sel .l { background: var(--orange); }
+  .result-score { font-size: 46px; font-weight: 700; text-align: center; margin: 6px 0 0; }
+  .verdict { text-align: center; font-size: 22px; font-weight: 700; margin: 4px 0 16px; }
+  .pass { color: var(--green); } .fail { color: var(--red); }
+  table.res { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.res td { padding: 7px 4px; border-bottom: 1px solid #E5E7EB; vertical-align: top; }
+  table.res td:first-child { color: var(--muted); width: 42%; }
+  .rev-title { font-size: 19px; color: var(--graphite); margin: 22px 0 10px; }
+  .rv { border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid #E5E7EB; page-break-inside: avoid; }
+  .rv.ok { background: #EEF7EF; border-color: #CFE8D0; }
+  .rv.bad { background: #FDECEE; border-color: #F5C2C8; }
+  .rv .h { font-weight: 700; color: var(--graphite); margin-bottom: 6px; }
+  .rv .h .mk { font-size: 14px; margin-right: 6px; }
+  .rv .a { font-size: 15px; margin-top: 3px; }
+  .rv .a b { display: inline-block; min-width: 118px; }
+  .rv .yours { color: var(--red); }
+  .rv .right { color: var(--green); }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 16px 24px; }
+  @media print {
+    header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+    header p { color: #000; }
+    body { background: #fff; }
+    .card { box-shadow: none; }
+    button { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Тест за проверка на знанията<br>Работа с опасни химични агенти</h1>
+  <p>Сен-Гобен България ЕООД – завод Костинброд</p>
+</header>
+
+<main>
+  <!-- START -->
+  <section id="start" class="card">
+    <label class="field" for="fName">Име и фамилия</label>
+    <input type="text" id="fName" autocomplete="name">
+    <label class="field" for="fFirm">Фирма</label>
+    <input type="text" id="fFirm" autocomplete="organization">
+    <div class="info">
+      Тестът съдържа <b>15 въпроса</b>. Всеки въпрос има четири отговора, от които само един е верен.
+      Въпросите се показват един след друг – след като потвърдите отговора, не можете да се върнете към предишния въпрос.
+      Тестът е успешно издържан при <b>най-малко 12 верни отговора (80 %)</b>.
+    </div>
+    <button class="main" id="btnStart" disabled>Започни теста</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><span id="pText"></span><span id="pName"></span></div>
+    <div class="bar"><div id="pBar"></div></div>
+    <div class="qnum" id="qNum"></div>
+    <div class="qtext" id="qText"></div>
+    <div id="opts"></div>
+    <button class="main" id="btnNext" disabled>Следващ въпрос</button>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card hidden">
+    <div class="result-score" id="rScore"></div>
+    <div class="verdict" id="rVerdict"></div>
+    <table class="res">
+      <tr><td>Име и фамилия</td><td id="rName"></td></tr>
+      <tr><td>Фирма</td><td id="rFirm"></td></tr>
+      <tr><td>Дата и час</td><td id="rDate"></td></tr>
+    </table>
+    <h2 class="rev-title">Преглед на отговорите</h2>
+    <div id="review"></div>
+    <p class="note">Покажете резултата на лектора или го запазете.</p>
+    <button class="main" id="btnPrint">Запази / Отпечатай резултата</button>
+  </section>
+</main>
+
+<footer>СТМ „Медико“ ЕООД</footer>
+
+<script>
+(function () {
+  var L = ['а', 'б', 'в', 'г'];
+  var Q = [
+    ["Коя наредба определя граничната стойност за респирабилен прах от кристален силициев диоксид (кварц)?", ["Наредба № 3 от 2001 г. (ЛПС)", "Наредба № 10 от 2003 г.", "Наредбата за съхранение на опасни химични вещества", "Кодекс на труда"]],
+    ["Кой прах е най-опасен за белите дробове?", ["Едрият прах, който се вижда във въздуха", "Прахът, натрупан по пода", "Финият (респирабилен) прах, който не се вижда с просто око", "Навлажненият прах"]],
+    ["Съдържанието на кварц в продукта (например 60–70 % в лепило) показва:", ["Какво има в продукта, но не колко прах се вдишва", "Концентрацията на кварц във въздуха", "Че продуктът е забранен", "Че маска не е необходима"]],
+    ["Как се почиства прах от пода и машините?", ["Със сгъстен въздух", "Със суха метла", "Чрез изтупване на прахта", "С промишлена прахосмукачка или мокро почистване"]],
+    ["Защо мокрият разтвор с цимент е опасен за кожата?", ["Защото е студен", "Образува силно алкален разтвор, който може да причини химично изгаряне", "Само защото е абразивен", "Не е опасен"]],
+    ["Колега има мокър разтвор в ботуша, но не го боли. Какво трябва да направи?", ["Веднага да свали ботуша и мокрите дрехи и да измие кожата обилно с вода", "Да продължи работа до края на смяната", "Да намаже кожата с оцет", "Да изчака, докато се появи болка"]],
+    ["Какво означават датата на опаковане и срокът, отбелязани върху чувал с цимент?", ["Срок за транспортиране", "Гаранционен срок за якостта", "Срокът, в който редуциращият агент поддържа хром VI под допустимото ниво", "Нямат значение за здравето"]],
+    ["При попадане на цимент или вар в окото първата помощ е:", ["Търкане на окото", "Капки за очи", "Изчакване, докато дразненето премине", "Промиване с чиста вода поне 15 минути и преглед от лекар"]],
+    ["Коя противопрахова маска задържа поне 99 % от частиците?", ["FFP1", "FFP2", "FFP3", "Хирургична маска"]],
+    ["Какво нарушава прилепването на противопраховата маска към лицето?", ["Брада и наболи бради", "Предпазните очила", "Каската", "Ръкавиците"]],
+    ["Какво се случва при смесване на хлорсъдържащ и киселинен почистващ препарат?", ["Почистването става по-ефективно", "Отделя се хлор – дразнещ, задушлив газ", "Нищо не се случва", "Препаратите се неутрализират безопасно"]],
+    ["Какво означава EUH208 на етикета на пастообразен продукт?", ["Продуктът е запалим", "Продуктът е токсичен", "Продуктът е безопасен за всички", "Продуктът съдържа вещество, което може да предизвика алергична реакция"]],
+    ["Натрупаният фин прах от полимерни добавки и целулозни етери:", ["Е напълно безопасен", "Може да се запали – почиства се редовно", "Е корозивен", "Реагира бурно с вода"]],
+    ["В кой раздел на информационния лист за безопасност (ИЛБ) се посочват личните предпазни средства?", ["Раздел 2", "Раздел 4", "Раздел 13", "Раздел 8"]],
+    ["Аспирацията на мястото, където пресипвате прах, спира да работи. Какво правите?", ["Продължавам с маска", "Отварям прозорец и продължавам", "Спирам прашните операции и съобщавам на ръководителя", "Пресипвам по-бързо, за да приключа"]]
+  ];
+  // ключът не е записан в явен вид
+  var K = 'MTEyMDEzMDAyMzMwMTIw';
+  var key = atob(K).split('').map(function (c, i) { return (parseInt(c, 10) + i) % 4; });
+  var PASS = 12;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { name: '', firm: '', i: 0, ans: [], sel: null, done: false };
+  var SKEY = 'oha_test_kostinbrod_v1';
+  function save() { try { sessionStorage.setItem(SKEY, JSON.stringify(st)); } catch (e) {} }
+  function load() { try { var s = sessionStorage.getItem(SKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+
+  function checkStart() { $('btnStart').disabled = !($('fName').value.trim().length > 2 && $('fFirm').value.trim().length > 1); }
+  ['fName', 'fFirm'].forEach(function (id) { $(id).addEventListener('input', checkStart); });
+
+  $('btnStart').addEventListener('click', function () {
+    st.name = $('fName').value.trim(); st.firm = $('fFirm').value.trim();
+    st.i = 0; st.ans = []; st.sel = null; st.done = false; save(); show('quiz'); renderQ();
+  });
+
+  function show(id) { ['start', 'quiz', 'result'].forEach(function (s) { $(s).classList.toggle('hidden', s !== id); }); window.scrollTo(0, 0); }
+
+  function renderQ() {
+    var q = Q[st.i];
+    $('pText').textContent = 'Въпрос ' + (st.i + 1) + ' от ' + Q.length;
+    $('pName').textContent = st.name;
+    $('pBar').style.width = (st.i / Q.length * 100) + '%';
+    $('qNum').textContent = 'Въпрос ' + (st.i + 1);
+    $('qText').textContent = q[0];
+    var box = $('opts'); box.innerHTML = '';
+    q[1].forEach(function (t, j) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt' + (st.sel === j ? ' sel' : '');
+      b.innerHTML = '<span class="l">' + L[j] + '</span><span></span>';
+      b.lastChild.textContent = t;
+      b.addEventListener('click', function () { st.sel = j; save(); renderQ(); });
+      box.appendChild(b);
+    });
+    $('btnNext').disabled = st.sel === null;
+    $('btnNext').textContent = st.i === Q.length - 1 ? 'Завърши теста' : 'Следващ въпрос';
+  }
+
+  $('btnNext').addEventListener('click', function () {
+    if (st.sel === null) return;
+    st.ans.push(st.sel); st.sel = null; st.i++;
+    if (st.i >= Q.length) { st.done = true; st.when = new Date().toISOString(); save(); renderResult(); }
+    else { save(); renderQ(); window.scrollTo(0, 0); }
+  });
+
+  function renderResult() {
+    var ok = st.ans.filter(function (a, i) { return a === key[i]; }).length;
+    var pass = ok >= PASS;
+    $('rScore').textContent = ok + ' / ' + Q.length;
+    $('rScore').className = 'result-score ' + (pass ? 'pass' : 'fail');
+    $('rVerdict').textContent = pass ? 'Издържал' : 'Неиздържал';
+    $('rVerdict').className = 'verdict ' + (pass ? 'pass' : 'fail');
+    $('rName').textContent = st.name; $('rFirm').textContent = st.firm || '–';
+    var d = new Date(st.when || Date.now());
+    $('rDate').textContent = d.toLocaleDateString('bg-BG') + ' ' + d.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
+    var box = $('review'); box.innerHTML = '';
+    Q.forEach(function (q, i) {
+      var good = st.ans[i] === key[i];
+      var d = document.createElement('div'); d.className = 'rv ' + (good ? 'ok' : 'bad');
+      var h = document.createElement('div'); h.className = 'h';
+      var mk = document.createElement('span'); mk.className = 'mk ' + (good ? 'right' : 'yours'); mk.textContent = good ? '✔ Вярно' : '✘ Грешно';
+      h.appendChild(mk); h.appendChild(document.createTextNode((i + 1) + '. ' + q[0])); d.appendChild(h);
+      function line(lbl, j, cls) {
+        var a = document.createElement('div'); a.className = 'a ' + cls;
+        var b = document.createElement('b'); b.textContent = lbl; a.appendChild(b);
+        a.appendChild(document.createTextNode(L[j] + ') ' + q[1][j])); d.appendChild(a);
+      }
+      if (good) line('Вашият отговор:', st.ans[i], 'right');
+      else { line('Вашият отговор:', st.ans[i], 'yours'); line('Верен отговор:', key[i], 'right'); }
+      box.appendChild(d);
+    });
+    show('result');
+  }
+
+  $('btnPrint').addEventListener('click', function () { window.print(); });
+
+  var prev = load();
+  if (prev && prev.name) {
+    st = prev;
+    if (st.done) renderResult(); else { show('quiz'); renderQ(); }
+  }
+})();
+</script>
+</body>
+</html>
